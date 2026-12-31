@@ -1,4 +1,4 @@
-% 计算p维变量的关联系数矩阵   7.31
+% 计算p维变量的关联系数矩阵
 function R = custom_Asso(X,method)  
     % X 是一个 n x p 矩阵，其中每一列是一个 p 维向量  
     % method 表示选择的二元关联度量方法
@@ -100,7 +100,7 @@ toc
 end
 
 function charaMatrix=compute_characteristic_matrix(n,alpha,index_1,index_2)
-kx = 1:1:floor(n.^alpha);   % 2018.9.2 修改邻域的搜索范围，与样本有关而非与实际邻居点有关
+kx = 1:1:floor(n.^alpha);   
 nx=size(kx,2);
 ky = 1:1:floor(n.^alpha);
 ny=size(ky,2);
@@ -115,12 +115,10 @@ for kx_i=1: nx
     neigbhor1 = ones(n,1) *kx_temp;
     for ky_j=1: ny
         ky_temp= ky(ky_j);            %compute the neighbor matrix for second column
-        %%%%%%11.8号邻居值重新设置%%%%%%%
         if kx_temp*ky_temp>floor((n-1).^alpha)
             charaMatrix(kx_i,ky_j)=0;
             break
         end
-        %%%%%11.8号邻居值重新设置%%%%%%%%
         rodx2 = repmat((1:n)',ky_temp, 1);
         coIdx2 = index_2(:,2:ky_temp+1);
         linearIdx2 = sub2ind([n,n], rodx2, coIdx2(:));
