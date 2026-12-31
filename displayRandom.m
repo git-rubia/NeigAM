@@ -1,5 +1,3 @@
-% 2024.9.12  展示随机情况下不同维度的得分情况
-% 2026.7.8  加比较方法 
 % data1=UPeigNAM;
 % data2=USeigNAM;
 % data3=UDeigNAM;
