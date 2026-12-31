@@ -62,9 +62,6 @@ end
 
 function [charaMatrix,MNC] =MI_k_neighbors_Acce(samples1,samples2,dist,alpha)
 %=============
-% 2018.9.23 第三版与第四版的区别在互信息的系数不同，理论上有保障的是(1/n)
-% 2018.9.23  将程序修改为适应多种情况的关联分析（1-1，1-多，多-多）
-% 整理的最终程序   K邻域互信息（k-近邻搜素算法）
 % 基于邻域粒的互信息估计，maximal neighborhood coefficient 最大邻域系数
 % input： samples1: n*p，samples2：n*q
 %output：charaMatrix :all possible multual information matrix,
